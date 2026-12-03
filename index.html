@@ -29,7 +29,6 @@
             overflow: hidden;
         }
 
-        /* 盲盒开启前的状态 */
         .box-closed {
             display: flex;
             flex-direction: column;
@@ -55,7 +54,6 @@
             font-size: 18px;
         }
 
-        /* 盲盒开启后的状态 */
         .box-opened {
             display: none;
             animation: fadeIn 0.5s;
@@ -165,22 +163,18 @@
 <body>
 
 <div class="container">
-    <!-- 盲盒未打开 -->
     <div id="box-closed" class="box-closed">
         <div class="gift-box" onclick="openBox()">🎁</div>
         <div class="instruction">点击盲盒，测试你的“了”字句！</div>
     </div>
 
-    <!-- 盲盒打开后 -->
     <div id="box-opened" class="box-opened">
         <div class="scenario-image" id="scenario-img">
-            <!-- 使用Emoji代替图片演示 -->
             <span class="emoji-icon" id="scene-emoji">🛍️</span>
         </div>
         <div class="question-text" id="question-text">朋友问你昨天做了什么？</div>
         
         <div class="options-container" id="options-container">
-            <!-- 选项动态生成 -->
         </div>
         
         <div class="feedback" id="feedback"></div>
@@ -189,7 +183,6 @@
 </div>
 
 <script>
-    // 情景库，完美对标PPT内容
     const scenarios = [
         {
             emoji: "🧣🛍️",
@@ -201,12 +194,12 @@
             ]
         },
         {
-            emoji: "☕🥤",
-            question: "同事问你是否喝了桌上的咖啡？",
+            emoji: "🔑🔍",
+            question: "你找不到钥匙了，想知道是不是妈妈拿了，怎么问？",
             options: [
-                { text: "我喝了一杯咖啡。", correct: false, msg: "同事问你'是否喝了'，你需要用否定形式回答。" },
-                { text: "我没喝咖啡。", correct: true },
-                { text: "我没喝了咖啡。", correct: false, msg: "抓到了！否定形式里动词后不能加'了'。" }
+                { text: "你拿了我的钥匙吗？", correct: true },
+                { text: "你拿我的钥匙吗？", correct: false, msg: "询问过去发生的动作，需要加上'了'。" },
+                { text: "你没拿了我的钥匙吗？", correct: false, msg: "抓到了！否定句里动词后不能加'了'。" }
             ]
         },
         {
@@ -240,7 +233,6 @@
     function loadScenario() {
         const scenario = scenarios[currentIndex];
         
-        // 重置UI
         document.getElementById('scene-emoji').innerText = scenario.emoji;
         document.getElementById('question-text').innerText = scenario.question;
         document.getElementById('feedback').innerText = "";
@@ -250,7 +242,6 @@
         const optionsContainer = document.getElementById('options-container');
         optionsContainer.innerHTML = '';
 
-        // 打乱选项顺序
         const shuffledOptions = [...scenario.options].sort(() => Math.random() - 0.5);
 
         shuffledOptions.forEach(option => {
@@ -263,7 +254,6 @@
     }
 
     function checkAnswer(option, btn) {
-        // 禁用所有按钮防止重复点击
         const allBtns = document.querySelectorAll('.option-btn');
         allBtns.forEach(b => b.style.pointerEvents = 'none');
 
@@ -278,9 +268,7 @@
             feedback.innerText = "❌ " + option.msg;
             feedback.className = "feedback error";
             
-            // 顺便把正确的标绿提示一下
             allBtns.forEach(b => {
-                // 通过重新查找正确选项来标绿（简易做法）
                 const correctOption = scenarios[currentIndex].options.find(o => o.correct);
                 if (b.innerText === correctOption.text) {
                     b.classList.add('correct');
@@ -294,14 +282,11 @@
     function nextScenario() {
         currentIndex++;
         if (currentIndex >= scenarios.length) {
-            // 循环或结束
             currentIndex = 0; 
         }
         
-        // 模拟重新开盲盒的动画
         document.getElementById('box-opened').style.display = 'none';
         document.getElementById('box-closed').style.display = 'flex';
-        // 将盲盒图标换个新表情增加趣味
         document.querySelector('.gift-box').innerText = "🎁";
         document.querySelector('.instruction').innerText = "盲盒刷新啦，再点一次吧！";
     }
